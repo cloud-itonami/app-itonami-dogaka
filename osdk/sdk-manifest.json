@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-dogaka-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiDogaka",
+  "ontologySha256": "16607f37e226bb9b291c5c44471a2882787102c33526a56d6d0eb792c689a67e",
+  "ontologyMetadataSha256": "531be621338f60894f1da9b365272305e5408274ee1ad8db47e424b6f6f02fe4",
+  "sdkTreeSha256": "c03e48c6ac44cdf129816e3dbe7712fed6acdf9aa5c6e722347e41741e7dd497",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d889851b233c7a656f26e6705b5b2543afd1ba310f0c22c1fb3ea30cae8ad1ce"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "a997fe18a90d229cf0dde6f822b0852b09823385f18850853397dd9837e69dd3"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "2930721cdc6aa0e58f4825ab3c7b54c3bb985f1c012c674c9a8288c8471c8b7f"
+    },
+    {
+      "path": "sdk/ontology/actions/advancePipelineStage.ts",
+      "sha256": "c07cb94b021bdb62fb9f88ffa0ccf996119da92521f576a51de0ad17335ca0ed"
+    },
+    {
+      "path": "sdk/ontology/actions/certifyActorCharter.ts",
+      "sha256": "4d3c87c1c5f26851a77a0e953549f68c6d2fde6bea370daf103385e9e93fb833"
+    },
+    {
+      "path": "sdk/ontology/actions/provisionEdgeRoute.ts",
+      "sha256": "89f0e9ce2fa6af481a31f03faed823b9a50634a90f393989242b4742527ec38c"
+    },
+    {
+      "path": "sdk/ontology/actions/recordMigrationExtraction.ts",
+      "sha256": "8aae7d98ae8a717acf03f847adf776274048688e1d3490aea9201defda849c45"
+    },
+    {
+      "path": "sdk/ontology/actions/registerDogakaShot.ts",
+      "sha256": "28cc040e953c540430b6f3b12467b0a53826ac5fee0655bb5564fa54cca17930"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "59087a97fc8a4160175097329a2c55d517d2a5e8930f372bd3fc692913900af5"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "14c1be28aa2acea74e1d7414526efb9f5c3b8061a66e5f5a0f87528af50f41a4"
+    },
+    {
+      "path": "sdk/ontology/objects/DogakaActor.ts",
+      "sha256": "373a8e0864e15cd18cea4fc8ea7cf787a52d5c4c1d32e94178ad5ec4880c0bfe"
+    },
+    {
+      "path": "sdk/ontology/objects/DogakaArtifact.ts",
+      "sha256": "027364c75441141797ced5555e7b31940c687453c8aa34c4336c3494f574a4a3"
+    },
+    {
+      "path": "sdk/ontology/objects/DogakaMigrationRecord.ts",
+      "sha256": "3b06128f89e25466d5f271d206a9febcec93eef988d597d8c1a8e5c4e744e809"
+    },
+    {
+      "path": "sdk/ontology/objects/DogakaShot.ts",
+      "sha256": "d2c18b30922baf1d09f254e12f786ce6fefeb15e8648bbe4f1356e1407fbc360"
+    },
+    {
+      "path": "sdk/ontology/objects/EdgeProxyRoute.ts",
+      "sha256": "31837d4690b5fd02cd4490b0d3ca55d373e74d117d12824ede60e780feffd210"
+    },
+    {
+      "path": "sdk/ontology/objects/KamiCinePipelineStage.ts",
+      "sha256": "65cdbf4ffe3ea9ec51ec2ecb0e76c9a9f040ef7b472338e1eae86d4b63e66c71"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

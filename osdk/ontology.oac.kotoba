@@ -1,0 +1,111 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-dogaka
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.dogakavideoedge.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-dogaka")
+  (:iri-base "https://itonami.cloud/ns/dogaka-video-edge#")
+
+  (class :dogaka-video-edge/DogakaShot
+    (:extends [:kotoba/Resource])
+    (:implements [:dogaka-video-edge/DomainGovernedArtifact])
+    (:primary-key :dogaka-video-edge/entityId)
+    (:required [:dogaka-video-edge/entityId :dogaka-video-edge/shotLabel :dogaka-video-edge/usdSceneGraphUri :dogaka-video-edge/pipelineStage :dogaka-video-edge/isRenderable :dogaka-video-edge/lastModifiedAt])
+    (:invariant "usdSceneGraphUri is non-empty AND pipelineStage >= 0 AND pipelineStage <= 7")
+    (:meaning "Enforces that every DogakaShot must have a valid USD scene graph URI and that pipelineStage remains within bounds 0–7."))
+
+  (class :dogaka-video-edge/EdgeProxyRoute
+    (:extends [:kotoba/Resource])
+    (:implements [:dogaka-video-edge/DomainGovernedArtifact])
+    (:primary-key :dogaka-video-edge/entityId)
+    (:required [:dogaka-video-edge/entityId :dogaka-video-edge/routePath :dogaka-video-edge/serviceBindingName :dogaka-video-edge/isActive :dogaka-video-edge/proxyTimeoutMs])
+    (:invariant "For every KamiCinePipelineStage with stageIndex > 0, there exists a preceding stage with stageIndex - 1")
+    (:meaning "Guarantees that pipeline stages form a strictly ordered chain from index 0 to 7 with no gaps."))
+
+  (class :dogaka-video-edge/KamiCinePipelineStage
+    (:extends [:kotoba/Resource])
+    (:implements [:dogaka-video-edge/DomainGovernedArtifact])
+    (:primary-key :dogaka-video-edge/entityId)
+    (:required [:dogaka-video-edge/entityId :dogaka-video-edge/stageIndex :dogaka-video-edge/stageLabel :dogaka-video-edge/podResourceLimit :dogaka-video-edge/isBlocking])
+    (:invariant "DogakaArtifact.workerLineCount <= 200 AND artifactKind equals 'standalone-app-artifact'")
+    (:meaning "Ensures the edge proxy artifact does not contain rendering logic — only XRPC dispatch and health/meta endpoints."))
+
+  (class :dogaka-video-edge/DogakaActor
+    (:extends [:kotoba/Resource])
+    (:implements [:dogaka-video-edge/DomainGovernedArtifact])
+    (:primary-key :dogaka-video-edge/entityId)
+    (:required [:dogaka-video-edge/entityId :dogaka-video-edge/actorDid :dogaka-video-edge/capabilitySet :dogaka-video-edge/subscribeReposCount :dogaka-video-edge/isCharterCompliant])
+    (:invariant "No two DogakaActor records share the same actorDid value")
+    (:meaning "Prevents duplicate actor registrations for the same DID identifier within the dogaka domain."))
+
+  (class :dogaka-video-edge/DogakaMigrationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:dogaka-video-edge/DomainGovernedArtifact])
+    (:primary-key :dogaka-video-edge/entityId)
+    (:required [:dogaka-video-edge/entityId :dogaka-video-edge/sourceRepo :dogaka-video-edge/sourcePath :dogaka-video-edge/sourceRevision :dogaka-video-edge/fileCount :dogaka-video-edge/totalBytes :dogaka-video-edge/extractedAt])
+    (:invariant "Every DogakaArtifact has at least one linked DogakaMigrationRecord with a non-empty sourceRevision")
+    (:meaning "Requires that every DogakaArtifact must trace back to exactly one migration record with a valid source revision."))
+
+  (class :dogaka-video-edge/DogakaArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:dogaka-video-edge/DomainGovernedArtifact])
+    (:primary-key :dogaka-video-edge/entityId)
+    (:required [:dogaka-video-edge/entityId :dogaka-video-edge/artifactKind :dogaka-video-edge/isicRev5Code :dogaka-video-edge/domainSlug :dogaka-video-edge/workerLineCount :dogaka-video-edge/licenseIdentifier])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The top-level standalone app artifact classification — a Cloudflare Worker edge proxy extracted from etzhayyim/root."))
+
+  (relation :dogaka-video-edge/shotBelongsToPipeline
+    (:from :dogaka-video-edge/DogakaShot)
+    (:to :dogaka-video-edge/KamiCinePipelineStage)
+    (:foreign-key :dogaka-video-edge/entityId))
+
+  (relation :dogaka-video-edge/artifactContainsRoute
+    (:from :dogaka-video-edge/DogakaArtifact)
+    (:to :dogaka-video-edge/EdgeProxyRoute)
+    (:foreign-key :dogaka-video-edge/entityId))
+
+  (relation :dogaka-video-edge/actorPublishesShot
+    (:from :dogaka-video-edge/DogakaActor)
+    (:to :dogaka-video-edge/DogakaShot)
+    (:foreign-key :dogaka-video-edge/entityId))
+
+  (relation :dogaka-video-edge/artifactDerivedFromMigration
+    (:from :dogaka-video-edge/DogakaArtifact)
+    (:to :dogaka-video-edge/DogakaMigrationRecord)
+    (:foreign-key :dogaka-video-edge/entityId))
+
+  (action :dogaka-video-edge/register-dogaka-shot
+    (:target :dogaka-video-edge/DogakaShot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new shot atom with its USD scene graph reference and initialize pipeline stage tracking."))
+
+  (action :dogaka-video-edge/advance-pipeline-stage
+    (:target :dogaka-video-edge/DogakaShot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advance the shot's pipeline stage index forward, validating that the current stage is non-blocking."))
+
+  (action :dogaka-video-edge/provision-edge-route
+    (:target :dogaka-video-edge/EdgeProxyRoute)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update an XRPC proxy route definition with service binding target and timeout configuration."))
+
+  (action :dogaka-video-edge/certify-actor-charter
+    (:target :dogaka-video-edge/DogakaActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Validate and mark an actor record as charter-compliant against the etzhayyim Charter requirements."))
+
+  (action :dogaka-video-edge/record-migration-extraction
+    (:target :dogaka-video-edge/DogakaMigrationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a migration extraction event capturing source repo, revision, file count, and byte totals."))
+
+)
