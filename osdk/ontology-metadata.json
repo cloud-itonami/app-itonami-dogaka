@@ -2,15 +2,33 @@
   "actionTypes": {
     "advance-pipeline-stage": {
       "apiName": "advance-pipeline-stage",
-      "description": "Advance the shot's pipeline stage index forward, validating that the current stage is non-blocking.",
+      "description": "Mark a kami-cine pipeline stage as completed and advance to the next stage in the 8-stage sequence.",
       "displayName": "Advance Pipeline Stage",
       "operations": [
         {
-          "objectTypeApiName": "DogakaShot",
+          "objectTypeApiName": "KamiCinePipelineStage",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -100,39 +118,57 @@
             }
           }
         },
-        "isRenderable": {
+        "isCompleted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsRenderable",
+          "displayName": "IsCompleted",
           "required": false,
           "typeClasses": []
         },
-        "lastModifiedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastModifiedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "pipelineStage": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PipelineStage",
-          "required": true,
-          "typeClasses": []
-        },
-        "shotLabel": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShotLabel",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "podNamespace": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PodNamespace",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "stageIndex": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "StageIndex",
+          "required": true,
+          "typeClasses": []
+        },
+        "stageName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StageName",
           "required": true,
           "typeClasses": []
         },
@@ -143,15 +179,6 @@
           "description": "",
           "displayName": "UpdatedAt",
           "required": false,
-          "typeClasses": []
-        },
-        "usdSceneGraphUri": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "UsdSceneGraphUri",
-          "required": true,
           "typeClasses": []
         },
         "validationDigest": {
@@ -169,8 +196,8 @@
     },
     "certify-actor-charter": {
       "apiName": "certify-actor-charter",
-      "description": "Validate and mark an actor record as charter-compliant against the etzhayyim Charter requirements.",
-      "displayName": "Certify Actor Charter Compliance",
+      "description": "Mark a DID actor's charter as certified, enabling XRPC capability delegation and repository subscriptions.",
+      "displayName": "Certify Actor Charter",
       "operations": [
         {
           "objectTypeApiName": "DogakaActor",
@@ -178,22 +205,31 @@
         }
       ],
       "parameters": {
-        "actorDid": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ActorDid",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capabilities": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Capabilities",
           "required": true,
           "typeClasses": []
         },
-        "capabilitySet": {
+        "charterCertified": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "CapabilitySet",
-          "required": true,
+          "displayName": "CharterCertified",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -202,6 +238,24 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "didIdentifier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DidIdentifier",
+          "required": true,
+          "typeClasses": []
+        },
+        "displayName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DisplayName",
           "required": true,
           "typeClasses": []
         },
@@ -285,22 +339,40 @@
             }
           }
         },
-        "isCharterCompliant": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsCharterCompliant",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "subscribeReposCount": {
+        "registeredAt": {
           "dataType": {
-            "type": "integer"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "SubscribeReposCount",
-          "required": true,
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "subscribeRepos": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SubscribeRepos",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -327,7 +399,7 @@
     },
     "provision-edge-route": {
       "apiName": "provision-edge-route",
-      "description": "Create or update an XRPC proxy route definition with service binding target and timeout configuration.",
+      "description": "Create or update a Cloudflare Worker edge proxy route with service binding and egress posture.",
       "displayName": "Provision Edge Route",
       "operations": [
         {
@@ -336,6 +408,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -425,30 +506,39 @@
             }
           }
         },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": true,
-          "typeClasses": []
-        },
-        "proxyTimeoutMs": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ProxyTimeoutMs",
-          "required": false,
-          "typeClasses": []
-        },
-        "routePath": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RoutePath",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "provisionedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ProvisionedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "routePattern": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RoutePattern",
           "required": true,
           "typeClasses": []
         },
@@ -478,6 +568,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "workerId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "WorkerId",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.provision-edge-route",
@@ -485,7 +584,7 @@
     },
     "record-migration-extraction": {
       "apiName": "record-migration-extraction",
-      "description": "Log a migration extraction event capturing source repo, revision, file count, and byte totals.",
+      "description": "Log the extraction of a standalone artifact from a source repository with content digest verification.",
       "displayName": "Record Migration Extraction",
       "operations": [
         {
@@ -494,6 +593,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -557,13 +665,13 @@
           "required": false,
           "typeClasses": []
         },
-        "fileCount": {
+        "extractionDigest": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "FileCount",
-          "required": false,
+          "displayName": "ExtractionDigest",
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -601,6 +709,33 @@
             }
           }
         },
+        "isVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "sourcePath": {
           "dataType": {
             "type": "string"
@@ -617,24 +752,6 @@
           "description": "",
           "displayName": "SourceRepo",
           "required": true,
-          "typeClasses": []
-        },
-        "sourceRevision": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SourceRevision",
-          "required": true,
-          "typeClasses": []
-        },
-        "totalBytes": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "TotalBytes",
-          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -661,7 +778,7 @@
     },
     "register-dogaka-shot": {
       "apiName": "register-dogaka-shot",
-      "description": "Register a new shot atom with its USD scene graph reference and initialize pipeline stage tracking.",
+      "description": "Register a new 3D or live-action shot atom with its USD scene graph reference and resolution metadata.",
       "displayName": "Register Dogaka Shot",
       "operations": [
         {
@@ -670,12 +787,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "durationSeconds": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DurationSeconds",
           "required": true,
           "typeClasses": []
         },
@@ -759,39 +894,57 @@
             }
           }
         },
-        "isRenderable": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsRenderable",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastModifiedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastModifiedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "pipelineStage": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PipelineStage",
-          "required": true,
-          "typeClasses": []
-        },
-        "shotLabel": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShotLabel",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "renderedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RenderedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolutionHeight": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ResolutionHeight",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolutionWidth": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ResolutionWidth",
+          "required": false,
+          "typeClasses": []
+        },
+        "shotUri": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ShotUri",
           "required": true,
           "typeClasses": []
         },
@@ -804,12 +957,12 @@
           "required": false,
           "typeClasses": []
         },
-        "usdSceneGraphUri": {
+        "usdScenePath": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "UsdSceneGraphUri",
+          "displayName": "UsdScenePath",
           "required": true,
           "typeClasses": []
         },
@@ -829,117 +982,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-dogaka under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DogakaActor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,11 +1093,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "publishedShots",
+          "apiName": "producedShots",
           "cardinality": "MANY",
-          "displayName": "publishedShots",
-          "linkTypeRid": "ri.DogakaActor.actor-publishes-shot.DogakaShot",
+          "displayName": "producedShots",
+          "linkTypeRid": "ri.DogakaActor.dogaka-actor-produces-shot.DogakaShot",
           "objectTypeApiName": "DogakaShot",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "servingRoute",
+          "cardinality": "ONE",
+          "displayName": "servingRoute",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.EdgeProxyRoute.edge-proxy-route-serves-actor.DogakaActor",
+          "objectTypeApiName": "EdgeProxyRoute",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.dogaka-video-edge-to-repository-anchor.DogakaActor",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.dogaka-video-edge-to-canonical-parent.DogakaActor",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -960,7 +1132,7 @@
         "aliases": [],
         "apiName": "DogakaActor",
         "datasources": [],
-        "description": "The DID-identified actor record (did:web:dogaka.etzhayyim.com) with capabilities and subscribeRepos subscriptions.",
+        "description": "A DID-identified actor (e.g. did:web:dogaka.etzhayyim.com) that publishes or subscribes to dogaka repositories.",
         "displayName": "Dogaka Actor",
         "icon": {
           "color": "#2D72D2",
@@ -970,24 +1142,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "actorDid": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorDid",
-            "rid": "ri.DogakaActor.actorDid",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DogakaActor.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "capabilitySet": {
+          "capabilities": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CapabilitySet",
-            "rid": "ri.DogakaActor.capabilitySet",
+            "displayName": "Capabilities",
+            "rid": "ri.DogakaActor.capabilities",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "charterCertified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "CharterCertified",
+            "rid": "ri.DogakaActor.charterCertified",
             "status": {
               "type": "active"
             },
@@ -1000,6 +1184,30 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.DogakaActor.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "didIdentifier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DidIdentifier",
+            "rid": "ri.DogakaActor.didIdentifier",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "displayName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DisplayName",
+            "rid": "ri.DogakaActor.displayName",
             "status": {
               "type": "active"
             },
@@ -1054,24 +1262,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCharterCompliant": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsCharterCompliant",
-            "rid": "ri.DogakaActor.isCharterCompliant",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DogakaActor.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "subscribeReposCount": {
+          "registeredAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "SubscribeReposCount",
-            "rid": "ri.DogakaActor.subscribeReposCount",
+            "displayName": "RegisteredAt",
+            "rid": "ri.DogakaActor.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DogakaActor.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "subscribeRepos": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SubscribeRepos",
+            "rid": "ri.DogakaActor.subscribeRepos",
             "status": {
               "type": "active"
             },
@@ -1112,7 +1344,7 @@
     "DogakaArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1121,18 +1353,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "proxyRoutes",
-          "cardinality": "MANY",
-          "displayName": "proxyRoutes",
-          "linkTypeRid": "ri.DogakaArtifact.artifact-contains-route.EdgeProxyRoute",
-          "objectTypeApiName": "EdgeProxyRoute",
+          "apiName": "composingShot",
+          "cardinality": "ONE",
+          "displayName": "composingShot",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DogakaShot.dogaka-shot-composes-artifact.DogakaArtifact",
+          "objectTypeApiName": "DogakaShot",
           "status": "ACTIVE"
         },
         {
-          "apiName": "migrationRecords",
-          "cardinality": "MANY",
-          "displayName": "migrationRecords",
-          "linkTypeRid": "ri.DogakaArtifact.artifact-derived-from-migration.DogakaMigrationRecord",
+          "apiName": "processingStage",
+          "cardinality": "ONE",
+          "displayName": "processingStage",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KamiCinePipelineStage.kami-cine-stage-processes-artifact.DogakaArtifact",
+          "objectTypeApiName": "KamiCinePipelineStage",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "yieldingMigrationRecord",
+          "cardinality": "ONE",
+          "displayName": "yieldingMigrationRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DogakaMigrationRecord.dogaka-migration-record-yields-artifact.DogakaArtifact",
           "objectTypeApiName": "DogakaMigrationRecord",
           "status": "ACTIVE"
         }
@@ -1141,8 +1384,8 @@
         "aliases": [],
         "apiName": "DogakaArtifact",
         "datasources": [],
-        "description": "The top-level standalone app artifact classification — a Cloudflare Worker edge proxy extracted from etzhayyim/root.",
-        "displayName": "Dogaka Standalone Artifact",
+        "description": "A versioned artifact produced by the dogaka pipeline — encompasses shots, composites, and derived media.",
+        "displayName": "Dogaka Artifact",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1151,12 +1394,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "artifactKind": {
+          "artifactType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactKind",
-            "rid": "ri.DogakaArtifact.artifactKind",
+            "displayName": "ArtifactType",
+            "rid": "ri.DogakaArtifact.artifactType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DogakaArtifact.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contentDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContentDigest",
+            "rid": "ri.DogakaArtifact.contentDigest",
             "status": {
               "type": "active"
             },
@@ -1169,18 +1436,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.DogakaArtifact.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "domainSlug": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DomainSlug",
-            "rid": "ri.DogakaArtifact.domainSlug",
             "status": {
               "type": "active"
             },
@@ -1235,24 +1490,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isicRev5Code": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IsicRev5Code",
-            "rid": "ri.DogakaArtifact.isicRev5Code",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DogakaArtifact.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "licenseIdentifier": {
+          "producedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ProducedAt",
+            "rid": "ri.DogakaArtifact.producedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LicenseIdentifier",
-            "rid": "ri.DogakaArtifact.licenseIdentifier",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DogakaArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1282,18 +1549,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "workerLineCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "WorkerLineCount",
-            "rid": "ri.DogakaArtifact.workerLineCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.DogakaArtifact",
@@ -1305,7 +1560,7 @@
     "DogakaMigrationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1314,11 +1569,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "derivedArtifact",
-          "cardinality": "ONE",
-          "displayName": "derivedArtifact",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DogakaArtifact.artifact-derived-from-migration.DogakaMigrationRecord",
+          "apiName": "yieldedArtifacts",
+          "cardinality": "MANY",
+          "displayName": "yieldedArtifacts",
+          "linkTypeRid": "ri.DogakaMigrationRecord.dogaka-migration-record-yields-artifact.DogakaArtifact",
           "objectTypeApiName": "DogakaArtifact",
           "status": "ACTIVE"
         }
@@ -1327,7 +1581,7 @@
         "aliases": [],
         "apiName": "DogakaMigrationRecord",
         "datasources": [],
-        "description": "A record tracking the extraction of dogaka from etzhayyim/root, including source revision and file manifest.",
+        "description": "A record of the standalone artifact extraction from etzhayyim/root into this repository.",
         "displayName": "Dogaka Migration Record",
         "icon": {
           "color": "#2D72D2",
@@ -1337,6 +1591,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DogakaMigrationRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1397,12 +1663,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fileCount": {
+          "extractionDigest": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "FileCount",
-            "rid": "ri.DogakaMigrationRecord.fileCount",
+            "displayName": "ExtractionDigest",
+            "rid": "ri.DogakaMigrationRecord.extractionDigest",
             "status": {
               "type": "active"
             },
@@ -1415,6 +1681,42 @@
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.DogakaMigrationRecord.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsVerified",
+            "rid": "ri.DogakaMigrationRecord.isVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DogakaMigrationRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DogakaMigrationRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1439,30 +1741,6 @@
             },
             "displayName": "SourceRepo",
             "rid": "ri.DogakaMigrationRecord.sourceRepo",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceRevision": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SourceRevision",
-            "rid": "ri.DogakaMigrationRecord.sourceRevision",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "totalBytes": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "TotalBytes",
-            "rid": "ri.DogakaMigrationRecord.totalBytes",
             "status": {
               "type": "active"
             },
@@ -1503,7 +1781,7 @@
     "DogakaShot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1512,20 +1790,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "pipelineStages",
-          "cardinality": "MANY",
-          "displayName": "pipelineStages",
-          "linkTypeRid": "ri.DogakaShot.shot-belongs-to-pipeline.KamiCinePipelineStage",
-          "objectTypeApiName": "KamiCinePipelineStage",
+          "apiName": "producingActor",
+          "cardinality": "ONE",
+          "displayName": "producingActor",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DogakaActor.dogaka-actor-produces-shot.DogakaShot",
+          "objectTypeApiName": "DogakaActor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "publishingActor",
-          "cardinality": "ONE",
-          "displayName": "publishingActor",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DogakaActor.actor-publishes-shot.DogakaShot",
-          "objectTypeApiName": "DogakaActor",
+          "apiName": "composedArtifacts",
+          "cardinality": "MANY",
+          "displayName": "composedArtifacts",
+          "linkTypeRid": "ri.DogakaShot.dogaka-shot-composes-artifact.DogakaArtifact",
+          "objectTypeApiName": "DogakaArtifact",
           "status": "ACTIVE"
         }
       ],
@@ -1533,7 +1811,7 @@
         "aliases": [],
         "apiName": "DogakaShot",
         "datasources": [],
-        "description": "A 3D or live-action shot atom — the fundamental record unit of the dogaka video domain, backed by a USD scene graph.",
+        "description": "A 3D or live-action shot atom — the fundamental unit of dogaka video content, backed by a USD scene graph.",
         "displayName": "Dogaka Shot",
         "icon": {
           "color": "#2D72D2",
@@ -1543,12 +1821,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DogakaShot.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.DogakaShot.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "durationSeconds": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DurationSeconds",
+            "rid": "ri.DogakaShot.durationSeconds",
             "status": {
               "type": "active"
             },
@@ -1603,48 +1905,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRenderable": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsRenderable",
-            "rid": "ri.DogakaShot.isRenderable",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastModifiedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastModifiedAt",
-            "rid": "ri.DogakaShot.lastModifiedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "pipelineStage": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "PipelineStage",
-            "rid": "ri.DogakaShot.pipelineStage",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shotLabel": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShotLabel",
-            "rid": "ri.DogakaShot.shotLabel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DogakaShot.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "renderedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RenderedAt",
+            "rid": "ri.DogakaShot.renderedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DogakaShot.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolutionHeight": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ResolutionHeight",
+            "rid": "ri.DogakaShot.resolutionHeight",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolutionWidth": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ResolutionWidth",
+            "rid": "ri.DogakaShot.resolutionWidth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shotUri": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ShotUri",
+            "rid": "ri.DogakaShot.shotUri",
             "status": {
               "type": "active"
             },
@@ -1663,12 +1989,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "usdSceneGraphUri": {
+          "usdScenePath": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "UsdSceneGraphUri",
-            "rid": "ri.DogakaShot.usdSceneGraphUri",
+            "displayName": "UsdScenePath",
+            "rid": "ri.DogakaShot.usdScenePath",
             "status": {
               "type": "active"
             },
@@ -1697,7 +2023,7 @@
     "EdgeProxyRoute": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1706,12 +2032,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "containingArtifact",
-          "cardinality": "ONE",
-          "displayName": "containingArtifact",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DogakaArtifact.artifact-contains-route.EdgeProxyRoute",
-          "objectTypeApiName": "DogakaArtifact",
+          "apiName": "servedActors",
+          "cardinality": "MANY",
+          "displayName": "servedActors",
+          "linkTypeRid": "ri.EdgeProxyRoute.edge-proxy-route-serves-actor.DogakaActor",
+          "objectTypeApiName": "DogakaActor",
           "status": "ACTIVE"
         }
       ],
@@ -1719,7 +2044,7 @@
         "aliases": [],
         "apiName": "EdgeProxyRoute",
         "datasources": [],
-        "description": "A route definition within the Cloudflare Worker edge proxy that maps XRPC endpoints to dispatcher service bindings.",
+        "description": "A Cloudflare Worker route definition that proxies XRPC requests from the edge to the dispatcher.",
         "displayName": "Edge Proxy Route",
         "icon": {
           "color": "#2D72D2",
@@ -1729,6 +2054,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EdgeProxyRoute.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1789,36 +2126,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.EdgeProxyRoute.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "proxyTimeoutMs": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ProxyTimeoutMs",
-            "rid": "ri.EdgeProxyRoute.proxyTimeoutMs",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "routePath": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RoutePath",
-            "rid": "ri.EdgeProxyRoute.routePath",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EdgeProxyRoute.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "provisionedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ProvisionedAt",
+            "rid": "ri.EdgeProxyRoute.provisionedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EdgeProxyRoute.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "routePattern": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RoutePattern",
+            "rid": "ri.EdgeProxyRoute.routePattern",
             "status": {
               "type": "active"
             },
@@ -1860,6 +2209,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "workerId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "WorkerId",
+            "rid": "ri.EdgeProxyRoute.workerId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.EdgeProxyRoute",
@@ -1871,7 +2232,7 @@
     "KamiCinePipelineStage": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1880,12 +2241,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "shotsAtStage",
-          "cardinality": "ONE",
-          "displayName": "shotsAtStage",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DogakaShot.shot-belongs-to-pipeline.KamiCinePipelineStage",
-          "objectTypeApiName": "DogakaShot",
+          "apiName": "processedArtifacts",
+          "cardinality": "MANY",
+          "displayName": "processedArtifacts",
+          "linkTypeRid": "ri.KamiCinePipelineStage.kami-cine-stage-processes-artifact.DogakaArtifact",
+          "objectTypeApiName": "DogakaArtifact",
           "status": "ACTIVE"
         }
       ],
@@ -1893,7 +2253,7 @@
         "aliases": [],
         "apiName": "KamiCinePipelineStage",
         "datasources": [],
-        "description": "One of the 8 rendering stages in the kami-cine pipeline executed on K8s LangServer pods.",
+        "description": "One of the 8 stages in the kami-cine rendering pipeline executed on K8s LangServer pods.",
         "displayName": "Kami-Cine Pipeline Stage",
         "icon": {
           "color": "#2D72D2",
@@ -1903,6 +2263,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KamiCinePipelineStage.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.KamiCinePipelineStage.completedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1963,24 +2347,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isBlocking": {
+          "isCompleted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsBlocking",
-            "rid": "ri.KamiCinePipelineStage.isBlocking",
+            "displayName": "IsCompleted",
+            "rid": "ri.KamiCinePipelineStage.isCompleted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "podResourceLimit": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "PodResourceLimit",
-            "rid": "ri.KamiCinePipelineStage.podResourceLimit",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KamiCinePipelineStage.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "podNamespace": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PodNamespace",
+            "rid": "ri.KamiCinePipelineStage.podNamespace",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KamiCinePipelineStage.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1999,12 +2407,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stageLabel": {
+          "stageName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StageLabel",
-            "rid": "ri.KamiCinePipelineStage.stageLabel",
+            "displayName": "StageName",
+            "rid": "ri.KamiCinePipelineStage.stageName",
             "status": {
               "type": "active"
             },
@@ -2041,54 +2449,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "dogakaVideoEdgeGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "dogakaVideoEdgeGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.dogaka-video-edge-to-repository-anchor.DogakaActor",
+          "objectTypeApiName": "DogakaActor",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "dogakaVideoEdgeDomainItems",
+          "cardinality": "MANY",
+          "displayName": "dogakaVideoEdgeDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.dogaka-video-edge-to-canonical-parent.DogakaActor",
+          "objectTypeApiName": "DogakaActor",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiDogaka",
-    "description": "Ontology for the dogaka video edge appview — a standalone Cloudflare Worker artifact that proxies XRPC requests to the kami-cine rendering pipeline, managing shot atoms, USD scene graphs, and 8-stage",
+    "description": "Ontology for the dogaka video edge appview — managing DID actors, USD shot artifacts, edge proxy routes, migration records, and the 8-stage kami-cine rendering pipeline.",
     "displayName": "Dogaka Video Edge Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-dogaka-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -2,6 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DogakaShot } from './DogakaShot.js';
+import type { EdgeProxyRoute } from './EdgeProxyRoute.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,41 +20,67 @@ import type {
 
 export namespace DogakaActor {
   export type PropertyKeys =
-    | 'actorDid'
-    | 'capabilitySet'
+    | 'canonicalTargetId'
+    | 'capabilities'
+    | 'charterCertified'
     | 'createdAt'
+    | 'didIdentifier'
+    | 'displayName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCharterCompliant'
-    | 'subscribeReposCount'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
+    | 'subscribeRepos'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly publishedShots: DogakaShot.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly producedShots: DogakaShot.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly servingRoute: $SingleLinkAccessor<EdgeProxyRoute>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorDid'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorDid: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CapabilitySet'
+     *   display name: 'Capabilities'
      */
-    readonly capabilitySet: $PropType['string'] | undefined;
+    readonly capabilities: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CharterCertified'
+     */
+    readonly charterCertified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DidIdentifier'
+     */
+    readonly didIdentifier: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DisplayName'
+     */
+    readonly displayName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +108,27 @@ export namespace DogakaActor {
     /**
      *   property status: active
      *
-     *   display name: 'IsCharterCompliant'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCharterCompliant: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubscribeReposCount'
+     *   display name: 'RegisteredAt'
      */
-    readonly subscribeReposCount: $PropType['integer'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubscribeRepos'
+     */
+    readonly subscribeRepos: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +171,7 @@ export interface DogakaActor extends $ObjectTypeDefinition {
     strictProps: DogakaActor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DogakaActor';
-    description: 'The DID-identified actor record (did:web:dogaka.etzhayyim.com) with capabilities and subscribeRepos subscriptions.';
+    description: 'A DID-identified actor (e.g. did:web:dogaka.etzhayyim.com) that publishes or subscribes to dogaka repositories.';
     displayName: 'Dogaka Actor';
     icon: {
       type: 'blueprint';
@@ -139,13 +180,16 @@ export interface DogakaActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      publishedShots: $ObjectMetadata.Link<DogakaShot, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      producedShots: $ObjectMetadata.Link<DogakaShot, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      servingRoute: $ObjectMetadata.Link<EdgeProxyRoute, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,21 +198,39 @@ export interface DogakaActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActorDid'
+       *   display name: 'CanonicalTargetId'
        */
-      actorDid: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CapabilitySet'
+       *   display name: 'Capabilities'
        */
-      capabilitySet: $PropertyDef<'string', 'nullable', 'single'>;
+      capabilities: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CharterCertified'
+       */
+      charterCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DidIdentifier'
+       */
+      didIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DisplayName'
+       */
+      displayName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +258,27 @@ export interface DogakaActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCharterCompliant'
+       *   display name: 'OntologyVerificationState'
        */
-      isCharterCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubscribeReposCount'
+       *   display name: 'RegisteredAt'
        */
-      subscribeReposCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubscribeRepos'
+       */
+      subscribeRepos: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

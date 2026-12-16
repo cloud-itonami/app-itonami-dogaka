@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,74 +34,172 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-dogaka under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objDogakaShot = defineObject({
-  apiName: "DogakaShot",
-  displayName: "Dogaka Shot",
-  pluralDisplayName: "Dogaka Shots",
-  description: "A 3D or live-action shot atom — the fundamental record unit of the dogaka video domain, backed by a USD scene graph.",
+export const objDogakaActor = defineObject({
+  apiName: "DogakaActor",
+  displayName: "Dogaka Actor",
+  pluralDisplayName: "Dogaka Actors",
+  description: "A DID-identified actor (e.g. did:web:dogaka.etzhayyim.com) that publishes or subscribes to dogaka repositories.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    shotLabel: str(),
-    usdSceneGraphUri: str(),
-    pipelineStage: int(),
-    isRenderable: bool(),
-    lastModifiedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    didIdentifier: str(),
+    displayName: str(),
+    capabilities: str(),
+    subscribeRepos: str(),
+    charterCertified: bool(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objDogakaShot = defineObject({
+  apiName: "DogakaShot",
+  displayName: "Dogaka Shot",
+  pluralDisplayName: "Dogaka Shots",
+  description: "A 3D or live-action shot atom — the fundamental unit of dogaka video content, backed by a USD scene graph.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    shotUri: str(),
+    usdScenePath: str(),
+    durationSeconds: dbl(),
+    resolutionWidth: int(),
+    resolutionHeight: int(),
+    renderedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objDogakaArtifact = defineObject({
+  apiName: "DogakaArtifact",
+  displayName: "Dogaka Artifact",
+  pluralDisplayName: "Dogaka Artifacts",
+  description: "A versioned artifact produced by the dogaka pipeline — encompasses shots, composites, and derived media.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    artifactType: str(),
+    contentDigest: str(),
+    producedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,20 +209,23 @@ export const objEdgeProxyRoute = defineObject({
   apiName: "EdgeProxyRoute",
   displayName: "Edge Proxy Route",
   pluralDisplayName: "Edge Proxy Routes",
-  description: "A route definition within the Cloudflare Worker edge proxy that maps XRPC endpoints to dispatcher service bindings.",
+  description: "A Cloudflare Worker route definition that proxies XRPC requests from the edge to the dispatcher.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    routePath: str(),
+    routePattern: str(),
+    workerId: str(),
     serviceBindingName: str(),
-    isActive: bool(),
-    proxyTimeoutMs: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    provisionedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,43 +235,24 @@ export const objKamiCinePipelineStage = defineObject({
   apiName: "KamiCinePipelineStage",
   displayName: "Kami-Cine Pipeline Stage",
   pluralDisplayName: "Kami-Cine Pipeline Stages",
-  description: "One of the 8 rendering stages in the kami-cine pipeline executed on K8s LangServer pods.",
+  description: "One of the 8 stages in the kami-cine rendering pipeline executed on K8s LangServer pods.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     stageIndex: int(),
-    stageLabel: str(),
-    podResourceLimit: dbl(),
-    isBlocking: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objDogakaActor = defineObject({
-  apiName: "DogakaActor",
-  displayName: "Dogaka Actor",
-  pluralDisplayName: "Dogaka Actors",
-  description: "The DID-identified actor record (did:web:dogaka.etzhayyim.com) with capabilities and subscribeRepos subscriptions.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    actorDid: str(),
-    capabilitySet: str(),
-    subscribeReposCount: int(),
-    isCharterCompliant: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    stageName: str(),
+    podNamespace: str(),
+    isCompleted: bool(),
+    completedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -177,7 +262,7 @@ export const objDogakaMigrationRecord = defineObject({
   apiName: "DogakaMigrationRecord",
   displayName: "Dogaka Migration Record",
   pluralDisplayName: "Dogaka Migration Records",
-  description: "A record tracking the extraction of dogaka from etzhayyim/root, including source revision and file manifest.",
+  description: "A record of the standalone artifact extraction from etzhayyim/root into this repository.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -185,146 +270,193 @@ export const objDogakaMigrationRecord = defineObject({
     entityId: str(),
     sourceRepo: str(),
     sourcePath: str(),
-    sourceRevision: str(),
-    fileCount: int(),
-    totalBytes: int(),
+    extractionDigest: str(),
     extractedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objDogakaArtifact = defineObject({
-  apiName: "DogakaArtifact",
-  displayName: "Dogaka Standalone Artifact",
-  pluralDisplayName: "Dogaka Standalone Artifacts",
-  description: "The top-level standalone app artifact classification — a Cloudflare Worker edge proxy extracted from etzhayyim/root.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    artifactKind: str(),
-    isicRev5Code: str(),
-    domainSlug: str(),
-    workerLineCount: int(),
-    licenseIdentifier: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkShotBelongsToPipeline = defineLink({
-  apiName: "shotBelongsToPipeline",
-  one: {
-    object: objDogakaShot,
-    metadata: {
-      apiName: "pipelineStages",
-      displayName: "pipelineStages",
-      pluralDisplayName: "pipelineStages",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objKamiCinePipelineStage,
-    metadata: {
-      apiName: "shotsAtStage",
-      displayName: "shotsAtStage",
-      pluralDisplayName: "shotsAtStage",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkArtifactContainsRoute = defineLink({
-  apiName: "artifactContainsRoute",
-  one: {
-    object: objDogakaArtifact,
-    metadata: {
-      apiName: "proxyRoutes",
-      displayName: "proxyRoutes",
-      pluralDisplayName: "proxyRoutes",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objEdgeProxyRoute,
-    metadata: {
-      apiName: "containingArtifact",
-      displayName: "containingArtifact",
-      pluralDisplayName: "containingArtifact",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkActorPublishesShot = defineLink({
-  apiName: "actorPublishesShot",
+export const linkDogakaActorProducesShot = defineLink({
+  apiName: "dogakaActorProducesShot",
   one: {
     object: objDogakaActor,
     metadata: {
-      apiName: "publishedShots",
-      displayName: "publishedShots",
-      pluralDisplayName: "publishedShots",
+      apiName: "producedShots",
+      displayName: "producedShots",
+      pluralDisplayName: "producedShots",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objDogakaShot,
     metadata: {
-      apiName: "publishingActor",
-      displayName: "publishingActor",
-      pluralDisplayName: "publishingActor",
+      apiName: "producingActor",
+      displayName: "producingActor",
+      pluralDisplayName: "producingActor",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkArtifactDerivedFromMigration = defineLink({
-  apiName: "artifactDerivedFromMigration",
+export const linkDogakaShotComposesArtifact = defineLink({
+  apiName: "dogakaShotComposesArtifact",
   one: {
-    object: objDogakaArtifact,
+    object: objDogakaShot,
     metadata: {
-      apiName: "migrationRecords",
-      displayName: "migrationRecords",
-      pluralDisplayName: "migrationRecords",
+      apiName: "composedArtifacts",
+      displayName: "composedArtifacts",
+      pluralDisplayName: "composedArtifacts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objDogakaMigrationRecord,
+    object: objDogakaArtifact,
     metadata: {
-      apiName: "derivedArtifact",
-      displayName: "derivedArtifact",
-      pluralDisplayName: "derivedArtifact",
+      apiName: "composingShot",
+      displayName: "composingShot",
+      pluralDisplayName: "composingShot",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkEdgeProxyRouteServesActor = defineLink({
+  apiName: "edgeProxyRouteServesActor",
+  one: {
+    object: objEdgeProxyRoute,
+    metadata: {
+      apiName: "servedActors",
+      displayName: "servedActors",
+      pluralDisplayName: "servedActors",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objDogakaActor,
+    metadata: {
+      apiName: "servingRoute",
+      displayName: "servingRoute",
+      pluralDisplayName: "servingRoute",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkKamiCineStageProcessesArtifact = defineLink({
+  apiName: "kamiCineStageProcessesArtifact",
+  one: {
+    object: objKamiCinePipelineStage,
+    metadata: {
+      apiName: "processedArtifacts",
+      displayName: "processedArtifacts",
+      pluralDisplayName: "processedArtifacts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objDogakaArtifact,
+    metadata: {
+      apiName: "processingStage",
+      displayName: "processingStage",
+      pluralDisplayName: "processingStage",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkDogakaMigrationRecordYieldsArtifact = defineLink({
+  apiName: "dogakaMigrationRecordYieldsArtifact",
+  one: {
+    object: objDogakaMigrationRecord,
+    metadata: {
+      apiName: "yieldedArtifacts",
+      displayName: "yieldedArtifacts",
+      pluralDisplayName: "yieldedArtifacts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objDogakaArtifact,
+    metadata: {
+      apiName: "yieldingMigrationRecord",
+      displayName: "yieldingMigrationRecord",
+      pluralDisplayName: "yieldingMigrationRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "dogakaVideoEdgeToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "dogakaVideoEdgeGovernedRecords",
+      displayName: "dogakaVideoEdgeGovernedRecords",
+      pluralDisplayName: "dogakaVideoEdgeGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objDogakaActor,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "dogakaVideoEdgeToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "dogakaVideoEdgeDomainItems",
+      displayName: "dogakaVideoEdgeDomainItems",
+      pluralDisplayName: "dogakaVideoEdgeDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objDogakaActor,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterDogakaShot = defineCreateObjectAction({
   objectType: objDogakaShot,
   apiName: "register-dogaka-shot",
   displayName: "Register Dogaka Shot",
-  description: "Register a new shot atom with its USD scene graph reference and initialize pipeline stage tracking.",
+  description: "Register a new 3D or live-action shot atom with its USD scene graph reference and resolution metadata.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    shotLabel: reqStr(),
-    usdSceneGraphUri: reqStr(),
-    pipelineStage: reqInt(),
+    shotUri: reqStr(),
+    usdScenePath: reqStr(),
+    durationSeconds: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -333,17 +465,17 @@ export const actionRegisterDogakaShot = defineCreateObjectAction({
   },
 });
 
-export const actionAdvancePipelineStage = defineCreateObjectAction({
-  objectType: objDogakaShot,
-  apiName: "advance-pipeline-stage",
-  displayName: "Advance Pipeline Stage",
-  description: "Advance the shot's pipeline stage index forward, validating that the current stage is non-blocking.",
+export const actionCertifyActorCharter = defineCreateObjectAction({
+  objectType: objDogakaActor,
+  apiName: "certify-actor-charter",
+  displayName: "Certify Actor Charter",
+  description: "Mark a DID actor's charter as certified, enabling XRPC capability delegation and repository subscriptions.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    shotLabel: reqStr(),
-    usdSceneGraphUri: reqStr(),
-    pipelineStage: reqInt(),
+    didIdentifier: reqStr(),
+    displayName: reqStr(),
+    capabilities: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -356,32 +488,13 @@ export const actionProvisionEdgeRoute = defineCreateObjectAction({
   objectType: objEdgeProxyRoute,
   apiName: "provision-edge-route",
   displayName: "Provision Edge Route",
-  description: "Create or update an XRPC proxy route definition with service binding target and timeout configuration.",
+  description: "Create or update a Cloudflare Worker edge proxy route with service binding and egress posture.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    routePath: reqStr(),
+    routePattern: reqStr(),
+    workerId: reqStr(),
     serviceBindingName: reqStr(),
-    isActive: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCertifyActorCharter = defineCreateObjectAction({
-  objectType: objDogakaActor,
-  apiName: "certify-actor-charter",
-  displayName: "Certify Actor Charter Compliance",
-  description: "Validate and mark an actor record as charter-compliant against the etzhayyim Charter requirements.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    actorDid: reqStr(),
-    capabilitySet: reqStr(),
-    subscribeReposCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -394,13 +507,32 @@ export const actionRecordMigrationExtraction = defineCreateObjectAction({
   objectType: objDogakaMigrationRecord,
   apiName: "record-migration-extraction",
   displayName: "Record Migration Extraction",
-  description: "Log a migration extraction event capturing source repo, revision, file count, and byte totals.",
+  description: "Log the extraction of a standalone artifact from a source repository with content digest verification.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     sourceRepo: reqStr(),
     sourcePath: reqStr(),
-    sourceRevision: reqStr(),
+    extractionDigest: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionAdvancePipelineStage = defineCreateObjectAction({
+  objectType: objKamiCinePipelineStage,
+  apiName: "advance-pipeline-stage",
+  displayName: "Advance Pipeline Stage",
+  description: "Mark a kami-cine pipeline stage as completed and advance to the next stage in the 8-stage sequence.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    stageIndex: reqInt(),
+    stageName: reqStr(),
+    podNamespace: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

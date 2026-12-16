@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DogakaArtifact } from './DogakaArtifact.js';
+import type { DogakaActor } from './DogakaActor.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,32 @@ import type {
 
 export namespace EdgeProxyRoute {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'proxyTimeoutMs'
-    | 'routePath'
+    | 'ontologyVerificationState'
+    | 'provisionedAt'
+    | 'repositoryAnchorId'
+    | 'routePattern'
     | 'serviceBindingName'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'workerId';
 
   export interface Links {
-    readonly containingArtifact: $SingleLinkAccessor<DogakaArtifact>;
+    readonly servedActors: DogakaActor.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,21 +76,27 @@ export namespace EdgeProxyRoute {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProxyTimeoutMs'
+     *   display name: 'ProvisionedAt'
      */
-    readonly proxyTimeoutMs: $PropType['integer'] | undefined;
+    readonly provisionedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoutePath'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly routePath: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RoutePattern'
+     */
+    readonly routePattern: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,6 +115,12 @@ export namespace EdgeProxyRoute {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WorkerId'
+     */
+    readonly workerId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +151,7 @@ export interface EdgeProxyRoute extends $ObjectTypeDefinition {
     strictProps: EdgeProxyRoute.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EdgeProxyRoute';
-    description: 'A route definition within the Cloudflare Worker edge proxy that maps XRPC endpoints to dispatcher service bindings.';
+    description: 'A Cloudflare Worker route definition that proxies XRPC requests from the edge to the dispatcher.';
     displayName: 'Edge Proxy Route';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface EdgeProxyRoute extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      containingArtifact: $ObjectMetadata.Link<DogakaArtifact, false>;
+      servedActors: $ObjectMetadata.Link<DogakaActor, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,21 +211,27 @@ export interface EdgeProxyRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProxyTimeoutMs'
+       *   display name: 'ProvisionedAt'
        */
-      proxyTimeoutMs: $PropertyDef<'integer', 'nullable', 'single'>;
+      provisionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoutePath'
+       *   display name: 'RepositoryAnchorId'
        */
-      routePath: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RoutePattern'
+       */
+      routePattern: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,6 +250,12 @@ export interface EdgeProxyRoute extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WorkerId'
+       */
+      workerId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.EdgeProxyRoute';
     status: 'ACTIVE';

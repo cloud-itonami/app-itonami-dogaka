@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KamiCinePipelineStage } from './KamiCinePipelineStage.js';
 import type { DogakaActor } from './DogakaActor.js';
+import type { DogakaArtifact } from './DogakaArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +18,47 @@ import type {
 
 export namespace DogakaShot {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'durationSeconds'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRenderable'
-    | 'lastModifiedAt'
-    | 'pipelineStage'
-    | 'shotLabel'
+    | 'ontologyVerificationState'
+    | 'renderedAt'
+    | 'repositoryAnchorId'
+    | 'resolutionHeight'
+    | 'resolutionWidth'
+    | 'shotUri'
     | 'updatedAt'
-    | 'usdSceneGraphUri'
+    | 'usdScenePath'
     | 'validationDigest';
 
   export interface Links {
-    readonly pipelineStages: KamiCinePipelineStage.ObjectSet;
-    readonly publishingActor: $SingleLinkAccessor<DogakaActor>;
+    readonly composedArtifacts: DogakaArtifact.ObjectSet;
+    readonly producingActor: $SingleLinkAccessor<DogakaActor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DurationSeconds'
+     */
+    readonly durationSeconds: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -70,27 +86,39 @@ export namespace DogakaShot {
     /**
      *   property status: active
      *
-     *   display name: 'IsRenderable'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isRenderable: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'RenderedAt'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly renderedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PipelineStage'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly pipelineStage: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShotLabel'
+     *   display name: 'ResolutionHeight'
      */
-    readonly shotLabel: $PropType['string'] | undefined;
+    readonly resolutionHeight: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolutionWidth'
+     */
+    readonly resolutionWidth: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShotUri'
+     */
+    readonly shotUri: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,9 +128,9 @@ export namespace DogakaShot {
     /**
      *   property status: active
      *
-     *   display name: 'UsdSceneGraphUri'
+     *   display name: 'UsdScenePath'
      */
-    readonly usdSceneGraphUri: $PropType['string'] | undefined;
+    readonly usdScenePath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +167,7 @@ export interface DogakaShot extends $ObjectTypeDefinition {
     strictProps: DogakaShot.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DogakaShot';
-    description: 'A 3D or live-action shot atom — the fundamental record unit of the dogaka video domain, backed by a USD scene graph.';
+    description: 'A 3D or live-action shot atom — the fundamental unit of dogaka video content, backed by a USD scene graph.';
     displayName: 'Dogaka Shot';
     icon: {
       type: 'blueprint';
@@ -148,14 +176,14 @@ export interface DogakaShot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      pipelineStages: $ObjectMetadata.Link<KamiCinePipelineStage, true>;
-      publishingActor: $ObjectMetadata.Link<DogakaActor, false>;
+      composedArtifacts: $ObjectMetadata.Link<DogakaArtifact, true>;
+      producingActor: $ObjectMetadata.Link<DogakaActor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +192,21 @@ export interface DogakaShot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DurationSeconds'
+       */
+      durationSeconds: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,27 +234,39 @@ export interface DogakaShot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRenderable'
+       *   display name: 'OntologyVerificationState'
        */
-      isRenderable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'RenderedAt'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      renderedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PipelineStage'
+       *   display name: 'RepositoryAnchorId'
        */
-      pipelineStage: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShotLabel'
+       *   display name: 'ResolutionHeight'
        */
-      shotLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      resolutionHeight: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolutionWidth'
+       */
+      resolutionWidth: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShotUri'
+       */
+      shotUri: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,9 +276,9 @@ export interface DogakaShot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UsdSceneGraphUri'
+       *   display name: 'UsdScenePath'
        */
-      usdSceneGraphUri: $PropertyDef<'string', 'nullable', 'single'>;
+      usdScenePath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

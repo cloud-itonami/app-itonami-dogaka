@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.dogakavideoedge" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiDogaka" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Dogaka Video Edge Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the dogaka video edge appview — a standalone Cloudflare Worker artifact that proxies XRPC requests to the kami-cine rendering pipeline, managing shot atoms, USD scene graphs, and 8-stage" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for the dogaka video edge appview — managing DID actors, USD shot artifacts, edge proxy routes, migration records, and the 8-stage kami-cine rendering pipeline." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "dogakaVideoEdgeToRepositoryAnchor",
+    "fromObject": "DogakaActor",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "dogakaVideoEdgeToCanonicalParent",
+    "fromObject": "DogakaActor",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 3 as const;
 export const SDK_PACKAGE_NAME = "@itonami/dogaka-video-edge-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -17,32 +39,32 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
+  "DogakaActor": "entityId",
   "DogakaShot": "entityId",
+  "DogakaArtifact": "entityId",
   "EdgeProxyRoute": "entityId",
   "KamiCinePipelineStage": "entityId",
-  "DogakaActor": "entityId",
-  "DogakaMigrationRecord": "entityId",
-  "DogakaArtifact": "entityId"
+  "DogakaMigrationRecord": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "register-dogaka-shot": {
     "objectType": "DogakaShot",
     "primaryKey": "entityId"
   },
-  "advance-pipeline-stage": {
-    "objectType": "DogakaShot",
+  "certify-actor-charter": {
+    "objectType": "DogakaActor",
     "primaryKey": "entityId"
   },
   "provision-edge-route": {
     "objectType": "EdgeProxyRoute",
     "primaryKey": "entityId"
   },
-  "certify-actor-charter": {
-    "objectType": "DogakaActor",
-    "primaryKey": "entityId"
-  },
   "record-migration-extraction": {
     "objectType": "DogakaMigrationRecord",
+    "primaryKey": "entityId"
+  },
+  "advance-pipeline-stage": {
+    "objectType": "KamiCinePipelineStage",
     "primaryKey": "entityId"
   }
 } as const;
