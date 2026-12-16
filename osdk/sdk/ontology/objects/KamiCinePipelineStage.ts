@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DogakaShot } from './DogakaShot.js';
+import type { DogakaArtifact } from './DogakaArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,39 @@ import type {
 
 export namespace KamiCinePipelineStage {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isBlocking'
-    | 'podResourceLimit'
+    | 'isCompleted'
+    | 'ontologyVerificationState'
+    | 'podNamespace'
+    | 'repositoryAnchorId'
     | 'stageIndex'
-    | 'stageLabel'
+    | 'stageName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly shotsAtStage: $SingleLinkAccessor<DogakaShot>;
+    readonly processedArtifacts: DogakaArtifact.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -67,15 +83,27 @@ export namespace KamiCinePipelineStage {
     /**
      *   property status: active
      *
-     *   display name: 'IsBlocking'
+     *   display name: 'IsCompleted'
      */
-    readonly isBlocking: $PropType['boolean'] | undefined;
+    readonly isCompleted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PodResourceLimit'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly podResourceLimit: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PodNamespace'
+     */
+    readonly podNamespace: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +113,9 @@ export namespace KamiCinePipelineStage {
     /**
      *   property status: active
      *
-     *   display name: 'StageLabel'
+     *   display name: 'StageName'
      */
-    readonly stageLabel: $PropType['string'] | undefined;
+    readonly stageName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface KamiCinePipelineStage extends $ObjectTypeDefinition {
     strictProps: KamiCinePipelineStage.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KamiCinePipelineStage';
-    description: 'One of the 8 rendering stages in the kami-cine pipeline executed on K8s LangServer pods.';
+    description: 'One of the 8 stages in the kami-cine rendering pipeline executed on K8s LangServer pods.';
     displayName: 'Kami-Cine Pipeline Stage';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,30 @@ export interface KamiCinePipelineStage extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      shotsAtStage: $ObjectMetadata.Link<DogakaShot, false>;
+      processedArtifacts: $ObjectMetadata.Link<DogakaArtifact, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,15 +224,27 @@ export interface KamiCinePipelineStage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBlocking'
+       *   display name: 'IsCompleted'
        */
-      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PodResourceLimit'
+       *   display name: 'OntologyVerificationState'
        */
-      podResourceLimit: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PodNamespace'
+       */
+      podNamespace: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +254,9 @@ export interface KamiCinePipelineStage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StageLabel'
+       *   display name: 'StageName'
        */
-      stageLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      stageName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

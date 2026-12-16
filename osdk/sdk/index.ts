@@ -16,7 +16,9 @@ export {
   DogakaMigrationRecord,
   DogakaShot,
   EdgeProxyRoute,
+  RepositoryAnchor,
   KamiCinePipelineStage,
+  SekaiShushuDomain,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

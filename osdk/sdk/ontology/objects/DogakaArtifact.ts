@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EdgeProxyRoute } from './EdgeProxyRoute.js';
+import type { DogakaShot } from './DogakaShot.js';
+import type { KamiCinePipelineStage } from './KamiCinePipelineStage.js';
 import type { DogakaMigrationRecord } from './DogakaMigrationRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,43 +19,51 @@ import type {
 
 export namespace DogakaArtifact {
   export type PropertyKeys =
-    | 'artifactKind'
+    | 'artifactType'
+    | 'canonicalTargetId'
+    | 'contentDigest'
     | 'createdAt'
-    | 'domainSlug'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isicRev5Code'
-    | 'licenseIdentifier'
+    | 'ontologyVerificationState'
+    | 'producedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'workerLineCount';
+    | 'validationDigest';
 
   export interface Links {
-    readonly migrationRecords: DogakaMigrationRecord.ObjectSet;
-    readonly proxyRoutes: EdgeProxyRoute.ObjectSet;
+    readonly composingShot: $SingleLinkAccessor<DogakaShot>;
+    readonly processingStage: $SingleLinkAccessor<KamiCinePipelineStage>;
+    readonly yieldingMigrationRecord: $SingleLinkAccessor<DogakaMigrationRecord>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactKind'
+     *   display name: 'ArtifactType'
      */
-    readonly artifactKind: $PropType['string'] | undefined;
+    readonly artifactType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentDigest'
+     */
+    readonly contentDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DomainSlug'
-     */
-    readonly domainSlug: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,15 +91,21 @@ export namespace DogakaArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'IsicRev5Code'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isicRev5Code: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseIdentifier'
+     *   display name: 'ProducedAt'
      */
-    readonly licenseIdentifier: $PropType['string'] | undefined;
+    readonly producedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,12 +118,6 @@ export namespace DogakaArtifact {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WorkerLineCount'
-     */
-    readonly workerLineCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,8 +148,8 @@ export interface DogakaArtifact extends $ObjectTypeDefinition {
     strictProps: DogakaArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DogakaArtifact';
-    description: 'The top-level standalone app artifact classification — a Cloudflare Worker edge proxy extracted from etzhayyim/root.';
-    displayName: 'Dogaka Standalone Artifact';
+    description: 'A versioned artifact produced by the dogaka pipeline — encompasses shots, composites, and derived media.';
+    displayName: 'Dogaka Artifact';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,14 +157,15 @@ export interface DogakaArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      migrationRecords: $ObjectMetadata.Link<DogakaMigrationRecord, true>;
-      proxyRoutes: $ObjectMetadata.Link<EdgeProxyRoute, true>;
+      composingShot: $ObjectMetadata.Link<DogakaShot, false>;
+      processingStage: $ObjectMetadata.Link<KamiCinePipelineStage, false>;
+      yieldingMigrationRecord: $ObjectMetadata.Link<DogakaMigrationRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,21 +174,27 @@ export interface DogakaArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactKind'
+       *   display name: 'ArtifactType'
        */
-      artifactKind: $PropertyDef<'string', 'nullable', 'single'>;
+      artifactType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentDigest'
+       */
+      contentDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DomainSlug'
-       */
-      domainSlug: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,15 +222,21 @@ export interface DogakaArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsicRev5Code'
+       *   display name: 'OntologyVerificationState'
        */
-      isicRev5Code: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseIdentifier'
+       *   display name: 'ProducedAt'
        */
-      licenseIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
+      producedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,12 +249,6 @@ export interface DogakaArtifact extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WorkerLineCount'
-       */
-      workerLineCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.DogakaArtifact';
     status: 'ACTIVE';

@@ -17,25 +17,33 @@ import type {
 
 export namespace DogakaMigrationRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'extractedAt'
-    | 'fileCount'
+    | 'extractionDigest'
     | 'governanceStatus'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourcePath'
     | 'sourceRepo'
-    | 'sourceRevision'
-    | 'totalBytes'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly derivedArtifact: $SingleLinkAccessor<DogakaArtifact>;
+    readonly yieldedArtifacts: DogakaArtifact.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,15 +77,33 @@ export namespace DogakaMigrationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'FileCount'
+     *   display name: 'ExtractionDigest'
      */
-    readonly fileCount: $PropType['integer'] | undefined;
+    readonly extractionDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsVerified'
+     */
+    readonly isVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,18 +116,6 @@ export namespace DogakaMigrationRecord {
      *   display name: 'SourceRepo'
      */
     readonly sourceRepo: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SourceRevision'
-     */
-    readonly sourceRevision: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TotalBytes'
-     */
-    readonly totalBytes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface DogakaMigrationRecord extends $ObjectTypeDefinition {
     strictProps: DogakaMigrationRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DogakaMigrationRecord';
-    description: 'A record tracking the extraction of dogaka from etzhayyim/root, including source revision and file manifest.';
+    description: 'A record of the standalone artifact extraction from etzhayyim/root into this repository.';
     displayName: 'Dogaka Migration Record';
     icon: {
       type: 'blueprint';
@@ -153,18 +167,24 @@ export interface DogakaMigrationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      derivedArtifact: $ObjectMetadata.Link<DogakaArtifact, false>;
+      yieldedArtifacts: $ObjectMetadata.Link<DogakaArtifact, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,15 +218,33 @@ export interface DogakaMigrationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FileCount'
+       *   display name: 'ExtractionDigest'
        */
-      fileCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      extractionDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsVerified'
+       */
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,18 +257,6 @@ export interface DogakaMigrationRecord extends $ObjectTypeDefinition {
        *   display name: 'SourceRepo'
        */
       sourceRepo: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SourceRevision'
-       */
-      sourceRevision: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TotalBytes'
-       */
-      totalBytes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
